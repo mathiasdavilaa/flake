@@ -1,6 +1,13 @@
 # Regras de janela do hakuspace + a regra de VRR dos jogos
 [
   {
+    layer-rule = {
+      # wallpaper do quickshell também aparece no fundo da visão geral
+      match._props.namespace = "^shell-wallpaper$";
+      place-within-backdrop = true;
+    };
+  }
+  {
     window-rule = {
       # jogos ligam o vrr no monitor de 144 Hz
       _children = [
