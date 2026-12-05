@@ -6,7 +6,7 @@
     ./usb.nix
   ];
 
-  networking.hostName = "nixos";
+  networking.hostName = "oase";
 
   boot.loader.limine.secureBoot = {
     # chaves próprias (sbctl); sem isso a máquina não inicia
@@ -14,6 +14,12 @@
     autoGenerateKeys = true;
     autoEnrollKeys.enable = false;
   };
+
+  boot.loader.limine.extraEntries = ''
+    /Windows
+      protocol: efi_boot_entry
+      entry: Windows Boot Manager
+  ''; # entrada do windows no menu do limine
 
   system.stateVersion = "26.05"; # não mudar: versão da primeira instalação
 }

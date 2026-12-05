@@ -11,6 +11,11 @@
           format = "╭────────┬───────────────────────────────╮";
         }
         {
+          type = "title";
+          key = "│ host   │";
+          format = "{host-name<28} │";
+        }
+        {
           type = "os";
           key = "│ distro │";
           format = "{name} {version-id<22} │"; # NixOS 26.05
@@ -24,11 +29,6 @@
           type = "gpu";
           key = "│ gpu    │";
           format = "{vendor} {name<21} │"; # sem o [Discrete]
-        }
-        {
-          type = "memory";
-          key = "│ ram    │";
-          format = "{used>9} / {total<16} │";
         }
         {
           type = "custom";

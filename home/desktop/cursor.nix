@@ -5,7 +5,7 @@
     enable = true;
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
-    size = 18;
+    size = 12;
     gtk.enable = true;
   };
 }

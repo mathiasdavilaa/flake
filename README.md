@@ -7,7 +7,7 @@ Still putting it together, so it changes a lot.
 ## Layout
 
 ```
-hosts/      per-machine stuff (only the desktop for now)
+hosts/      per-machine stuff (desktop, laptop)
 system/     NixOS: boot, user, locale, network, nix, hardware, niri, login, steam, flatpak
 home/       home-manager
   desktop/  niri, fonts and cursor
@@ -31,9 +31,20 @@ sudo nixos-rebuild switch --flake ~/flake#nixos
 Swap `hosts/desktop/hardware-configuration.nix` for your own first.
 The user (`mad`) is set in `hosts/default.nix`.
 
+On the laptop, generate its hardware config and build `#laptop` instead:
+
+```sh
+nixos-generate-config --show-hardware-config > ~/flake/hosts/laptop/hardware-configuration.nix
+sudo nixos-rebuild switch --flake ~/flake#laptop
+```
+
+A host only shows up in the flake once its folder has a `hardware-configuration.nix`.
+To add another one, create `hosts/<name>/` and add it to the list in `hosts/default.nix`
+(the name must match its `networking.hostName`).
+
 After the first build:
 
 - `nrs` stages everything and rebuilds (`git add .` + `nh os switch`)
 - `fc [message]` commits and pushes to GitHub (defaults to "flake commit")
 
-nh cleans up old generations every week and keeps the last 5.
+Only the last 5 generations are kept: older ones are dropped on every switch, and nh clears the store daily.

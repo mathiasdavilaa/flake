@@ -25,7 +25,6 @@
       plugins = {
         # imagens e mídia
         fixImagesQuality.enable = true;
-        fixYoutubeEmbeds.enable = true;
         webScreenShareFixes.enable = true;
         biggerStreamPreview.enable = true;
         hideMedia.enable = true;
