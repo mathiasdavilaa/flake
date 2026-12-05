@@ -1,39 +1,39 @@
 # flake
 
-Minha config do NixOS. Uso no desktop, com niri, home-manager e import-tree.
+My NixOS config. Running on my desktop with niri, home-manager and import-tree.
 
-Ainda tô montando, então muda bastante.
+Still putting it together, so it changes a lot.
 
-## Estrutura
+## Layout
 
 ```
-hosts/      configs de cada máquina (por enquanto só o desktop)
-system/     NixOS: boot, usuário, idioma, rede, nix, hardware, niri, login, steam, flatpak
+hosts/      per-machine stuff (only the desktop for now)
+system/     NixOS: boot, user, locale, network, nix, hardware, niri, login, steam, flatpak
 home/       home-manager
-  desktop/  niri, fontes e cursor
-  apps/     programas com janela (zen, zed, kitty, vesktop, ...)
-  shell/    fish e starship
-  cli/      git, ssh, yazi e pacotes de terminal
+  desktop/  niri, fonts and cursor
+  apps/     GUI apps (zen, zed, kitty, vesktop, ...)
+  shell/    fish and starship
+  cli/      git, ssh, yazi and terminal packages
   dev/      rust, claude code, opencode
-assets/     o que não é nix (tema do vesktop)
+assets/     non-nix files (vesktop theme)
 ```
 
-Qualquer `.nix` que cair dentro dessas pastas é carregado sozinho pelo import-tree.
-Arquivo que começa com `_` não é carregado direto, serve pra ser importado por outro.
+Any `.nix` file dropped into those folders gets picked up by import-tree.
+Files starting with `_` are skipped, they're meant to be imported by another file.
 
-## Usando
+## Usage
 
 ```sh
 git clone https://github.com/mathiasdavilaa/flake.git ~/flake
 sudo nixos-rebuild switch --flake ~/flake#nixos
 ```
 
-Antes, troque o `hardware-configuration.nix` em `hosts/desktop` pelo da sua máquina.
-O usuário (`mad`) fica em `hosts/default.nix`.
+Swap `hosts/desktop/hardware-configuration.nix` for your own first.
+The user (`mad`) is set in `hosts/default.nix`.
 
-Depois da primeira vez:
+After the first build:
 
-- `nrs` põe tudo em stage e faz o rebuild (`git add .` + `nh os switch`)
-- `fc [mensagem]` commita e manda pro GitHub (sem mensagem vai "flake commit")
+- `nrs` stages everything and rebuilds (`git add .` + `nh os switch`)
+- `fc [message]` commits and pushes to GitHub (defaults to "flake commit")
 
-O nh limpa as gerações antigas toda semana e deixa só as 5 últimas.
+nh cleans up old generations every week and keeps the last 5.
