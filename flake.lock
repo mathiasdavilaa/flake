@@ -209,6 +209,7 @@
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
         "sysc-greet": "sysc-greet",
+        "tracing": "tracing",
         "tuimessenger": "tuimessenger",
         "zen-browser": "zen-browser"
       }
@@ -247,6 +248,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tracing": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796486474,
+        "narHash": "sha256-q3pYPocPYfKoY1CzHQ0f581t055DaxUNV1lhuoSH5DE=",
+        "owner": "mathiasdavilaa",
+        "repo": "tracing-theme",
+        "rev": "b029986236f62f64a06f4c161ae9933e5eba578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mathiasdavilaa",
+        "repo": "tracing-theme",
         "type": "github"
       }
     },

@@ -16,6 +16,8 @@
         xcursor-size = config.home.pointerCursor.size;
       };
     };
-    extraConfig = builtins.readFile ./_animations.kdl; # animações em kdl (têm shaders)
+    extraConfig = builtins.readFile ./_animations.kdl + ''
+      include optional=true "tracing.kdl"
+    ''; # animações em kdl (têm shaders) + cores do tema (home/desktop/theme.nix)
   };
 }

@@ -3,6 +3,7 @@
     enable = true;
 
     font.name = "GeistMono Nerd Font";
+    extraConfig = "include tracing.conf"; # cores do tema (home/desktop/theme.nix)
 
     shellIntegration.mode = "no-cursor"; # integração com o fish, sem mudar o cursor
 

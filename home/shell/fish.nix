@@ -17,6 +17,8 @@
       };
     };
 
+    interactiveShellInit = "fish_config theme choose Tracing"; # cores do tema (home/desktop/theme.nix)
+
     shellAliases.nrs = "git -C ~/flake add . && nh os switch"; # coloca tudo em stage (o flake só vê arquivos do git) e faz o rebuild
   };
 }

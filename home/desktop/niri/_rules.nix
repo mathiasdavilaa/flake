@@ -44,25 +44,8 @@
   }
   {
     window-rule = {
-      # janelas sem foco ficam um pouco transparentes
-      match._props.is-active = false;
-      opacity = 0.95;
-    };
-  }
-  {
-    window-rule = {
-      match._props.app-id = "kitty";
-      opacity = 0.85;
-    };
-  }
-  {
-    window-rule = {
-      # kitty sem foco fica mais transparente (a regra acima vale para os dois estados)
-      match._props = {
-        app-id = "kitty";
-        is-active = false;
-      };
-      opacity = 0.7;
+      match._props.app-id = "^kitty$";
+      opacity = 0.9; # só o terminal fica transparente (com ou sem foco); o resto é sólido
     };
   }
   {

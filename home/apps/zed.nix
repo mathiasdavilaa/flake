@@ -16,7 +16,9 @@ in
       "nix"
       "toml"
     ];
+
     userSettings = {
+      theme = "Tracing"; # home/desktop/theme.nix
       auto_update = false; # quem atualiza é o Nix
       telemetry = {
         diagnostics = false;

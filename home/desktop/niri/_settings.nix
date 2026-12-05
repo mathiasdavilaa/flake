@@ -1,5 +1,5 @@
 # Configs do niri do hakuspace (github.com/hakuimaku/hakuspace), exceto monitores,
-# mouse e layout do teclado, que são os meus
+# mouse e layout do teclado, que são os meus. As cores vêm do tema (home/desktop/theme.nix).
 {
   input = {
     keyboard = {
@@ -21,7 +21,6 @@
 
   overview = {
     zoom = 0.6; # tamanho dos workspaces na visão geral
-    backdrop-color = "#262626";
     workspace-shadow = {
       softness = 60;
       spread = 12;
@@ -48,8 +47,6 @@
 
     focus-ring = {
       width = 1; # contorno na janela focada (cor padrão do niri)
-      inactive-color = "#505050";
-      urgent-color = "#9b0000";
     };
     border.off = { };
 
@@ -76,9 +73,6 @@
       position = "right";
       gaps-between-tabs = 4;
       corner-radius = 16;
-      active-color = "red";
-      inactive-color = "gray";
-      urgent-color = "blue";
     };
   };
 
