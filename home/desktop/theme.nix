@@ -8,7 +8,6 @@ let
   files = {
     "kitty/tracing.conf" = "kitty/Tracing.conf"; # kitty.nix: include tracing.conf
     "niri/tracing.kdl" = "niri/tracing.kdl"; # niri: include "tracing.kdl"
-    "fuzzel/tracing.ini" = "fuzzel/tracing.ini"; # fuzzel.nix: include=
     "fish/themes/Tracing.theme" = "fish/Tracing.theme"; # fish.nix: fish_config theme choose
     "gtk-3.0/tracing.css" = "gtk/tracing.css"; # gtk.nix: @import
     "gtk-4.0/tracing.css" = "gtk/tracing.css";

@@ -1,4 +1,8 @@
-{ lib, pkgs }:
+{
+  lib,
+  pkgs,
+  pulsar,
+}:
 let
   workspaceBinds = lib.mergeAttrsList (
     map (n: {
@@ -20,8 +24,20 @@ workspaceBinds
     spawn = "kitty";
   };
   "Mod+D" = {
-    _props.hotkey-overlay-title = "Run an Application: fuzzel";
-    spawn = "fuzzel";
+    _props.hotkey-overlay-title = "Run an Application: Pulsar launcher";
+    spawn = [
+      pulsar
+      "call"
+      "launcher"
+    ];
+  };
+  "Mod+Shift+W" = {
+    _props.hotkey-overlay-title = "Pick a Wallpaper: Pulsar";
+    spawn = [
+      pulsar
+      "call"
+      "wallpaper"
+    ];
   };
   "Super+Alt+S" = {
     # leitor de tela (liga/desliga)

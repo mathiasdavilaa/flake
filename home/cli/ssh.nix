@@ -21,6 +21,12 @@
       IdentityFile = "~/.ssh/id_ed25519";
     };
 
+    # `ssh desktop` conecta no desktop pelo tailscale (em casa ou fora)
+    settings.desktop = {
+      HostName = "oase"; # nome do desktop no tailscale (MagicDNS)
+      User = "mad";
+    };
+
     includes = [ "~/.ssh/config.d/*" ]; # hosts extras fora do repositório
   };
 
