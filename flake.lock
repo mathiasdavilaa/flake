@@ -201,6 +201,26 @@
         "type": "github"
       }
     },
+    "pulsar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796645973,
+        "narHash": "sha256-dOHaSNCR0ibE+WS8w9J7SxhVeLqzflZChjs2b+duuc4=",
+        "owner": "mathiasdavilaa",
+        "repo": "pulsar",
+        "rev": "9c5e98159fae67a034d778abac839f630df49651",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mathiasdavilaa",
+        "repo": "pulsar",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -208,6 +228,7 @@
         "nix-flatpak": "nix-flatpak",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
+        "pulsar": "pulsar",
         "sysc-greet": "sysc-greet",
         "tracing": "tracing",
         "tuimessenger": "tuimessenger",

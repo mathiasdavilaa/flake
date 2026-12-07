@@ -36,6 +36,11 @@
     };
 
     tuimessenger.url = "github:whyyor/tuimessenger"; # WhatsApp, Telegram, Slack, Signal... no terminal
+
+    pulsar = {
+      url = "github:mathiasdavilaa/pulsar"; # minha shell (quickshell)
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
