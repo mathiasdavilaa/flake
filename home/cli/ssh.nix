@@ -21,9 +21,13 @@
       IdentityFile = "~/.ssh/id_ed25519";
     };
 
-    # `ssh desktop` conecta no desktop pelo tailscale (em casa ou fora)
+    # `ssh desktop` e `ssh laptop`: pelo tailscale, na mesma rede ou fora
     settings.desktop = {
-      HostName = "oase"; # nome do desktop no tailscale (MagicDNS)
+      HostName = "oase"; # nome no tailscale (MagicDNS) = hostname
+      User = "mad";
+    };
+    settings.laptop = {
+      HostName = "nixos";
       User = "mad";
     };
 

@@ -79,4 +79,4 @@ To theme a new app: add a template to Pulsar's `shell/matugen/config.toml` and i
 ## Remote access
 
 SSH only takes keys (listed in `system/core/users.nix`). Tailscale connects the machines from anywhere:
-after `sudo tailscale up` on both, `ssh desktop` reaches the desktop at home or away.
+after `sudo tailscale up` on both, `ssh desktop` and `ssh laptop` reach each other on the same network or away.
