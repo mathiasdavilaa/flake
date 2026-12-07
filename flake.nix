@@ -30,11 +30,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    tracing = {
-      url = "github:mathiasdavilaa/tracing-theme"; # meu tema (ports prontos para cada app)
-      flake = false;
-    };
-
     tuimessenger.url = "github:whyyor/tuimessenger"; # WhatsApp, Telegram, Slack, Signal... no terminal
 
     pulsar = {

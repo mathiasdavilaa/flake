@@ -1,5 +1,5 @@
 # Configs do niri do hakuspace (github.com/hakuimaku/hakuspace), exceto monitores,
-# mouse e layout do teclado, que são os meus. As cores vêm do tema (home/desktop/theme.nix).
+# mouse e layout do teclado, que são os meus. As cores vêm do matugen da pulsar (colors.kdl).
 {
   input = {
     keyboard = {
@@ -34,7 +34,7 @@
 
   layout = {
     gaps = 5; # espaço entre as janelas e até a borda da tela (px)
-    background-color = "transparent"; # workspaces mostram o wallpaper do backdrop (sobrescreve o preto do tema)
+    background-color = "transparent"; # workspaces mostram o wallpaper do backdrop
     center-focused-column = "on-overflow"; # centraliza a coluna focada só se ela não couber
     always-center-single-column = { }; # janela sozinha fica no centro
     preset-column-widths._children = [

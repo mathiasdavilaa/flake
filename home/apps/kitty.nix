@@ -3,7 +3,7 @@
     enable = true;
 
     font.name = "GeistMono Nerd Font";
-    extraConfig = "include tracing.conf"; # cores do tema (home/desktop/theme.nix)
+    extraConfig = "include colors.conf"; # cores do wallpaper (matugen da pulsar); recarrega sozinho
 
     shellIntegration.mode = "no-cursor"; # integração com o fish, sem mudar o cursor
 

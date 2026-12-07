@@ -8,9 +8,9 @@ Still putting it together, so it changes a lot.
 
 ```
 hosts/      per-machine stuff (desktop, laptop)
-system/     NixOS: boot, user, locale, network, nix, hardware, niri, login, steam, flatpak
+system/     NixOS: boot, user, locale, network (ssh, tailscale), nix, hardware, niri, login, pulsar, steam, flatpak
 home/       home-manager
-  desktop/  niri, fonts and cursor
+  desktop/  niri, gtk, fonts and cursor
   apps/     GUI apps (zen, zed, kitty, vesktop, ...)
   shell/    fish and starship
   cli/      git, ssh, yazi and terminal packages
@@ -21,36 +21,37 @@ assets/     non-nix files (vesktop system24 theme)
 Any `.nix` file dropped into those folders gets picked up by import-tree.
 Files starting with `_` are skipped, they're meant to be imported by another file.
 
+## Hosts
+
+| Machine | Folder | Config name (= hostname) |
+|---|---|---|
+| desktop | `hosts/desktop` | `oase` |
+| laptop | `hosts/laptop` | `nixos` |
+
+The config name, not the folder, is what goes after `#`. It must match the machine's
+`networking.hostName`, so `nh os switch` finds it on its own.
+The user (`mad`) is set in `hosts/default.nix`.
+
 ## Usage
 
 ```sh
 git clone https://github.com/mathiasdavilaa/flake.git ~/flake
-sudo nixos-rebuild switch --flake ~/flake#nixos
+sudo nixos-rebuild switch --flake ~/flake#oase
 ```
 
 Swap `hosts/desktop/hardware-configuration.nix` for your own first.
-The user (`mad`) is set in `hosts/default.nix`.
 
-On the laptop, generate its hardware config and build `#laptop` instead:
+On the laptop, generate its hardware config, stage it (flakes only see files git knows about) and build `#nixos`:
 
 ```sh
 nixos-generate-config --show-hardware-config > ~/flake/hosts/laptop/hardware-configuration.nix
-sudo nixos-rebuild switch --flake ~/flake#laptop
+git -C ~/flake add -A
+sudo nixos-rebuild switch --flake ~/flake#nixos
 ```
 
 A host only shows up in the flake once its folder has a `hardware-configuration.nix`.
 To add another one, create `hosts/<name>/` and add it to the list in `hosts/default.nix`
 (the name must match its `networking.hostName`).
-
-## Theme
-
-Everything uses [Tracing](https://github.com/mathiasdavilaa/tracing-theme), my own theme.
-It comes in as the `tracing` flake input, and `home/desktop/theme.nix` links each of its ports
-into the app's config folder, so every app only needs one `include` line.
-After changing the theme repo: `nix flake update tracing`.
-
-To theme a new app: add its port to the theme repo, list it in `theme.nix`
-and include it from the app's config.
 
 After the first build:
 
@@ -58,3 +59,24 @@ After the first build:
 - `fc [message]` commits and pushes to GitHub (defaults to "flake commit")
 
 Only the last 5 generations are kept: older ones are dropped on every switch, and nh clears the store daily.
+
+## Desktop shell
+
+[Pulsar](https://github.com/mathiasdavilaa/pulsar), my own Quickshell shell, comes in as the `pulsar` flake input
+and starts with the niri session. It's the launcher (`Mod+D`), wallpaper picker (`Mod+Shift+W`),
+notifications and polkit agent. After pushing changes to it: `nix flake update pulsar`.
+
+## Theme
+
+Colors come from the wallpaper through [matugen](https://github.com/InioX/matugen), and none of them live here.
+Pulsar runs matugen with its own templates (`shell/matugen/` in its repo), which write a colors file
+next to each app's config (kitty, niri, GTK, Zed, Vesktop, fish). This flake only has one `include` line per app,
+so changing the wallpaper recolors everything without a rebuild. fish and starship use the terminal's colors by name,
+so they follow kitty.
+
+To theme a new app: add a template to Pulsar's `shell/matugen/config.toml` and include its output from the app's config.
+
+## Remote access
+
+SSH only takes keys (listed in `system/core/users.nix`). Tailscale connects the machines from anywhere:
+after `sudo tailscale up` on both, `ssh desktop` reaches the desktop at home or away.

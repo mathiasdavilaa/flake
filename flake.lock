@@ -208,11 +208,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796645973,
-        "narHash": "sha256-dOHaSNCR0ibE+WS8w9J7SxhVeLqzflZChjs2b+duuc4=",
+        "lastModified": 1796657756,
+        "narHash": "sha256-NXL9o9QJWNETjhU1k774rJIlyEsoa/otiK76Ke8GIRU=",
         "owner": "mathiasdavilaa",
         "repo": "pulsar",
-        "rev": "9c5e98159fae67a034d778abac839f630df49651",
+        "rev": "00be02e7cec5e3e802fb856c7b86193fa42d358d",
         "type": "github"
       },
       "original": {
@@ -230,7 +230,6 @@
         "nixpkgs": "nixpkgs",
         "pulsar": "pulsar",
         "sysc-greet": "sysc-greet",
-        "tracing": "tracing",
         "tuimessenger": "tuimessenger",
         "zen-browser": "zen-browser"
       }
@@ -269,22 +268,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "tracing": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796486474,
-        "narHash": "sha256-q3pYPocPYfKoY1CzHQ0f581t055DaxUNV1lhuoSH5DE=",
-        "owner": "mathiasdavilaa",
-        "repo": "tracing-theme",
-        "rev": "b029986236f62f64a06f4c161ae9933e5eba578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mathiasdavilaa",
-        "repo": "tracing-theme",
         "type": "github"
       }
     },

@@ -1,10 +1,7 @@
-{ inputs, lib, ... }:
 {
   programs.starship = {
-    enable = true;
+    enable = true; # estilos usam nomes ANSI ("blue"...): seguem as cores do kitty (matugen)
     settings = {
-      palette = "tracing"; # cores do tema tracing (nomes como "blue" usam a paleta dele)
-      palettes = (lib.importTOML "${inputs.tracing}/ports/starship/tracing.toml").palettes; # starship não tem include
       add_newline = true; # linha em branco antes do prompt
 
       format = "($username$hostname )$directory$git_branch$git_status$nix_shell$line_break$status$character"; # só estes módulos, nesta ordem

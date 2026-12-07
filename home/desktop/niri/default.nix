@@ -21,7 +21,7 @@
       };
     };
     extraConfig = lib.mkMerge [
-      (lib.mkBefore ''include optional=true "tracing.kdl"'') # cores do tema primeiro, o resto da config pode sobrescrever
+      (lib.mkBefore ''include optional=true "colors.kdl"'') # cores do wallpaper (matugen da pulsar) primeiro, o resto da config pode sobrescrever
       (builtins.readFile ./_animations.kdl) # animações em kdl (têm shaders)
     ];
   };
