@@ -13,6 +13,14 @@ let
 
   clipboard = import ./_clipboard.nix { inherit pkgs; };
 
+  call =
+    args:
+    [
+      pulsar
+      "call"
+    ]
+    ++ args; # ipc da shell
+
   whenLocked = action: { _props.allow-when-locked = true; } // action; # funciona com a tela bloqueada
 in
 workspaceBinds
@@ -25,19 +33,19 @@ workspaceBinds
   };
   "Mod+D" = {
     _props.hotkey-overlay-title = "Run an Application: Pulsar launcher";
-    spawn = [
-      pulsar
-      "call"
-      "launcher"
-    ];
+    spawn = call [ "launcher" ];
   };
   "Mod+Shift+W" = {
     _props.hotkey-overlay-title = "Pick a Wallpaper: Pulsar";
-    spawn = [
-      pulsar
-      "call"
-      "wallpaper"
-    ];
+    spawn = call [ "wallpaper" ];
+  };
+  "Mod+Comma" = {
+    _props.hotkey-overlay-title = "Open Settings: Pulsar";
+    spawn = call [ "settings" ];
+  };
+  "Mod+Escape" = {
+    _props.hotkey-overlay-title = "Open the Dashboard: Pulsar";
+    spawn = call [ "dashboard" ];
   };
   "Super+Alt+S" = {
     # leitor de tela (liga/desliga)
@@ -49,29 +57,63 @@ workspaceBinds
   };
 
   "XF86AudioRaiseVolume" = whenLocked {
-    spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0";
-  };
-  "XF86AudioLowerVolume" = whenLocked { spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; };
-  "XF86AudioMute" = whenLocked { spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; };
-  "XF86AudioMicMute" = whenLocked { spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; };
-  "XF86AudioPlay" = whenLocked { spawn-sh = "playerctl play-pause"; };
-  "XF86AudioStop" = whenLocked { spawn-sh = "playerctl stop"; };
-  "XF86AudioPrev" = whenLocked { spawn-sh = "playerctl previous"; };
-  "XF86AudioNext" = whenLocked { spawn-sh = "playerctl next"; };
-  "XF86MonBrightnessUp" = whenLocked {
-    spawn = [
-      "brightnessctl"
-      "--class=backlight"
-      "set"
-      "+10%"
+    spawn = call [
+      "volume"
+      "up"
     ];
   };
+  "XF86AudioLowerVolume" = whenLocked {
+    spawn = call [
+      "volume"
+      "down"
+    ];
+  };
+  "XF86AudioMute" = whenLocked {
+    spawn = call [
+      "volume"
+      "mute"
+    ];
+  };
+  "XF86AudioMicMute" = whenLocked {
+    spawn = call [
+      "mic"
+      "mute"
+    ];
+  };
+  "XF86AudioPlay" = whenLocked {
+    spawn = call [
+      "play"
+      "toggle"
+    ];
+  };
+  "XF86AudioStop" = whenLocked {
+    spawn = call [
+      "play"
+      "toggle"
+    ];
+  }; # a pulsar não tem stop: pausa
+  "XF86AudioPrev" = whenLocked {
+    spawn = call [
+      "play"
+      "prev"
+    ];
+  };
+  "XF86AudioNext" = whenLocked {
+    spawn = call [
+      "play"
+      "next"
+    ];
+  };
+  "XF86MonBrightnessUp" = whenLocked {
+    spawn = call [
+      "brightness"
+      "up"
+    ];
+  }; # monitor focado, por DDC/CI
   "XF86MonBrightnessDown" = whenLocked {
-    spawn = [
-      "brightnessctl"
-      "--class=backlight"
-      "set"
-      "10%-"
+    spawn = call [
+      "brightness"
+      "down"
     ];
   };
 
@@ -196,5 +238,5 @@ workspaceBinds
 
   "Mod+Shift+E".quit = { }; # sai do Niri (pede confirmação)
   "Ctrl+Alt+Delete".quit = { };
-  "Mod+Shift+P".power-off-monitors = { };
+  "Mod+Shift+P".spawn = call [ "monitors" ]; # desliga as telas (voltam ao mexer no teclado/mouse)
 }

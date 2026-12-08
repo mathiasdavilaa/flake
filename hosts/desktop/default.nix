@@ -8,6 +8,8 @@
 
   networking.hostName = "oase";
 
+  fileSystems."/".options = [ "noatime" ]; # não grava a hora de cada leitura
+
   boot.loader.limine.secureBoot = {
     # chaves próprias (sbctl); sem isso a máquina não inicia
     enable = true;

@@ -33,7 +33,8 @@
     tuimessenger.url = "github:whyyor/tuimessenger"; # WhatsApp, Telegram, Slack, Signal... no terminal
 
     pulsar = {
-      url = "github:mathiasdavilaa/pulsar"; # minha shell (quickshell)
+      # git, not github: the GitHub API rate-limits this IP and `nix flake update` then keeps an old commit
+      url = "git+https://github.com/mathiasdavilaa/pulsar"; # minha shell (quickshell)
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

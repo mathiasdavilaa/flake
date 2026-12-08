@@ -208,17 +208,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796657756,
-        "narHash": "sha256-NXL9o9QJWNETjhU1k774rJIlyEsoa/otiK76Ke8GIRU=",
-        "owner": "mathiasdavilaa",
-        "repo": "pulsar",
-        "rev": "00be02e7cec5e3e802fb856c7b86193fa42d358d",
-        "type": "github"
+        "lastModified": 1796701522,
+        "narHash": "sha256-dd3ERoX5ltw/vEgT5rf4QDSm+y9tIRsFFw11IUWGowY=",
+        "ref": "refs/heads/main",
+        "rev": "954731f131133cbbf8a6121746fa2be660adbb2c",
+        "revCount": 23,
+        "type": "git",
+        "url": "https://github.com/mathiasdavilaa/pulsar"
       },
       "original": {
-        "owner": "mathiasdavilaa",
-        "repo": "pulsar",
-        "type": "github"
+        "type": "git",
+        "url": "https://github.com/mathiasdavilaa/pulsar"
       }
     },
     "root": {
