@@ -1,4 +1,4 @@
 { pkgs, ... }:
 {
-  home.packages = [ pkgs.nautilus ]; # chromium
+  home.packages = [ pkgs.nautilus ]; # file manager
 }

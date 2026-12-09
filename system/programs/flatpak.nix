@@ -4,7 +4,10 @@
 
   services.flatpak = {
     enable = true;
-    packages = [ "org.vinegarhq.Sober" ]; # Roblox (só existe como flatpak)
+    packages = [
+      "org.vinegarhq.Sober" # Roblox (só existe como flatpak)
+      "com.spotify.Client"
+    ];
     uninstallUnmanaged = false; # não remove flatpaks instalados à mão
 
     overrides.settings."org.vinegarhq.Sober".Environment = {

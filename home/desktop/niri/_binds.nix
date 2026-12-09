@@ -28,24 +28,12 @@ workspaceBinds
   "Mod+Shift+Slash".show-hotkey-overlay = { }; # lista de atalhos
 
   "Mod+Return" = {
-    _props.hotkey-overlay-title = "Open a Terminal: kitty";
-    spawn = "kitty";
+    _props.hotkey-overlay-title = "Open a Terminal: Ghostty";
+    spawn = "ghostty";
   };
-  "Mod+D" = {
+  "Mod+Space" = {
     _props.hotkey-overlay-title = "Run an Application: Pulsar launcher";
     spawn = call [ "launcher" ];
-  };
-  "Mod+Shift+W" = {
-    _props.hotkey-overlay-title = "Pick a Wallpaper: Pulsar";
-    spawn = call [ "wallpaper" ];
-  };
-  "Mod+Comma" = {
-    _props.hotkey-overlay-title = "Open Settings: Pulsar";
-    spawn = call [ "settings" ];
-  };
-  "Mod+Escape" = {
-    _props.hotkey-overlay-title = "Open the Dashboard: Pulsar";
-    spawn = call [ "dashboard" ];
   };
   "Super+Alt+S" = {
     # leitor de tela (liga/desliga)
@@ -219,8 +207,8 @@ workspaceBinds
   "Mod+M".maximize-window-to-edges = { }; # maximiza sem os espaços nas bordas
   "Mod+Ctrl+F".expand-column-to-available-width = { }; # ocupa o espaço livre na tela
   "Mod+Y".center-column = { };
-  "Mod+C".spawn = "${clipboard "copy" "c"}"; # copiar (ctrl+shift+c no kitty)
-  "Mod+V".spawn = "${clipboard "paste" "v"}"; # colar (ctrl+shift+v no kitty)
+  "Mod+C".spawn = "${clipboard "copy" "c"}"; # copiar (ctrl+shift+c no ghostty)
+  "Mod+V".spawn = "${clipboard "paste" "v"}"; # colar (ctrl+shift+v no ghostty)
   "Mod+Ctrl+C".center-visible-columns = { };
 
   "Mod+Minus".set-column-width = "-10%";

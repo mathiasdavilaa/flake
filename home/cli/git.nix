@@ -18,4 +18,9 @@
       ];
     };
   };
+
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "ssh"; # clona/pusha pela mesma chave SSH do git
+  };
 }

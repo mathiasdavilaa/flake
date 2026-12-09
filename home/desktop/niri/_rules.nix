@@ -51,8 +51,10 @@
   }
   {
     window-rule = {
-      match._props.app-id = "^kitty$";
+      match._props.app-id = "^com\\.mitchellh\\.ghostty$";
       opacity = 0.9; # só o terminal fica transparente (com ou sem foco); o resto é sólido
+      draw-border-with-background = false; # o anel de foco não pinta por trás (mudava a transparência ao focar)
+      shadow.draw-behind-window = false; # a sombra da janela ativa também não
     };
   }
   {

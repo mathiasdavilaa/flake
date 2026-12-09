@@ -11,7 +11,7 @@ hosts/      per-machine stuff (desktop, laptop)
 system/     NixOS: boot, user, locale, network (ssh, tailscale), nix, hardware, niri, login, pulsar, steam, flatpak
 home/       home-manager
   desktop/  niri, gtk, fonts and cursor
-  apps/     GUI apps (zen, zed, kitty, vesktop, ...)
+  apps/     GUI apps (zen, zed, ghostty, vesktop, ...)
   shell/    fish and starship
   cli/      git, ssh, yazi and terminal packages
   dev/      rust, claude code, opencode
@@ -63,16 +63,16 @@ Only the last 5 generations are kept: older ones are dropped on every switch, an
 ## Desktop shell
 
 [Pulsar](https://github.com/mathiasdavilaa/pulsar), my own Quickshell shell, comes in as the `pulsar` flake input
-and starts with the niri session. It's the launcher (`Mod+D`), wallpaper picker (`Mod+Shift+W`),
+and starts with the niri session. It's the launcher (`Mod+Space`), wallpaper picker,
 notifications and polkit agent. After pushing changes to it: `nix flake update pulsar`.
 
 ## Theme
 
 Colors come from the wallpaper through [matugen](https://github.com/InioX/matugen), and none of them live here.
 Pulsar runs matugen with its own templates (`shell/matugen/` in its repo), which write a colors file
-next to each app's config (kitty, niri, GTK, Zed, Vesktop, fish). This flake only has one `include` line per app,
+next to each app's config (Ghostty, niri, GTK, Zed, Vesktop, fish). This flake only has one `include` line per app,
 so changing the wallpaper recolors everything without a rebuild. fish and starship use the terminal's colors by name,
-so they follow kitty.
+so they follow Ghostty.
 
 To theme a new app: add a template to Pulsar's `shell/matugen/config.toml` and include its output from the app's config.
 
