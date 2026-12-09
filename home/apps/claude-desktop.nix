@@ -68,7 +68,7 @@ let
         vulkan-loader
         xdg-utils
       ];
-    runScript = "/usr/lib/claude-desktop/claude-desktop";
+    runScript = "/usr/lib/claude-desktop/claude-desktop --password-store=gnome-libsecret"; # no niri o Electron não detecta o keyring e cai no basic_text (pede aprovação a cada abertura)
     extraInstallCommands = ''
       mkdir -p $out/share
       cp -r ${app}/share/applications ${app}/share/icons ${app}/share/pixmaps $out/share/
