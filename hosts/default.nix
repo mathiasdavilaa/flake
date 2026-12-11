@@ -7,7 +7,7 @@ let
   username = "mad";
 
   hosts = {
-    oase = ./desktop;
+    pole = ./desktop;
     nixos = ./laptop;
   };
 

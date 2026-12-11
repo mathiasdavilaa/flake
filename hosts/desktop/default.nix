@@ -7,7 +7,7 @@
     ./steam.nix
   ];
 
-  networking.hostName = "oase";
+  networking.hostName = "pole";
 
   boot.loader.limine.secureBoot = {
     # chaves próprias (sbctl); sem isso a máquina não inicia
