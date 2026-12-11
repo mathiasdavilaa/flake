@@ -1,6 +1,6 @@
 {
   programs.starship = {
-    enable = true; # estilos usam nomes ANSI ("blue"...): seguem as cores do terminal (matugen)
+    enable = true; # estilos usam nomes ANSI ("blue"...): seguem as cores do terminal
     settings = {
       add_newline = true; # linha em branco antes do prompt
 

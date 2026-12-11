@@ -9,14 +9,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    import-tree.url = "github:denful/import-tree"; # importa todos os .nix de uma pasta
+    import-tree.url = "github:denful/import-tree"; # imports every .nix file in a folder
 
     sysc-greet = {
-      url = "github:Nomadcxx/sysc-greet"; # tela de login
+      url = "github:Nomadcxx/sysc-greet"; # login screen
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.8.0"; # flatpaks declarativos
+    nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.8.0"; # declarative flatpaks
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -30,11 +30,11 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    tuimessenger.url = "github:whyyor/tuimessenger"; # WhatsApp, Telegram, Slack, Signal... no terminal
+    tuimessenger.url = "github:whyyor/tuimessenger"; # WhatsApp, Telegram, Slack, Signal... in the terminal
 
     pulsar = {
       # git, not github: the GitHub API rate-limits this IP and `nix flake update` then keeps an old commit
-      url = "git+https://github.com/mathiasdavilaa/pulsar"; # minha shell (quickshell)
+      url = "git+https://github.com/mathiasdavilaa/pulsar"; # my shell (quickshell)
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

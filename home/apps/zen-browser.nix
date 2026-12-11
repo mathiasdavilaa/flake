@@ -11,7 +11,7 @@ in
 
   programs.zen-browser = {
     enable = true;
-    setAsDefaultBrowser = false; # temporário: o padrão agora é o firefox (firefox.nix)
+    setAsDefaultBrowser = true;
 
     policies.ExtensionSettings = {
       "uBlock0@raymondhill.net" = extension "uBlock0@raymondhill.net"; # uBlock Origin

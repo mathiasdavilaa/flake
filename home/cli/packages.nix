@@ -14,11 +14,6 @@ let
 in
 {
   home.packages = with pkgs; [
-    zip
-    unzip
-    unrar
-    libnotify # notify-send
-    tree
     nix-search-tv # search for packages nixpkgs/NixOS/home-manager
     proton-pass-cli # pass-cli: password manager
     discordo # discord client for terminal

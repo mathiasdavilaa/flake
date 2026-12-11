@@ -18,7 +18,6 @@ in
     ];
 
     userSettings = {
-      theme = "Matugen"; # cores do wallpaper (matugen da pulsar), recarrega sozinho
       auto_update = false; # quem atualiza é o Nix
       telemetry = {
         diagnostics = false;

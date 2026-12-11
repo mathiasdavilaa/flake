@@ -16,6 +16,7 @@
     users.${username} = {
       imports = [
         (inputs.import-tree ./desktop) # ambiente gráfico (niri)
+        (inputs.import-tree ./essentials) # o básico do sistema: mídia, arquivos, pendrives, notificações
         (inputs.import-tree ./apps) # programas gráficos
         (inputs.import-tree ./shell) # fish e prompt
         (inputs.import-tree ./cli) # ferramentas de terminal

@@ -1,20 +1,21 @@
 # flake
 
-My NixOS config. Running on my desktop with niri, home-manager and import-tree.
+My NixOS config for my desktop (`oase`) and laptop (`nixos`), sharing one setup built on niri, home-manager and import-tree.
 
 Still putting it together, so it changes a lot.
 
 ## Layout
 
 ```
-hosts/      per-machine stuff (desktop, laptop)
-system/     NixOS: boot, user, locale, network (ssh, tailscale), nix, hardware, niri, login, pulsar, steam, flatpak
+hosts/      per-machine stuff (desktop: nvidia, games ssd, steam; laptop)
+system/     NixOS: boot, user, locale, network (ssh, tailscale), nix, hardware (disks), niri, login, pulsar, flatpak
 home/       home-manager
-  desktop/  niri, gtk, fonts and cursor
-  apps/     GUI apps (zen, zed, ghostty, vesktop, ...)
-  shell/    fish and starship
-  cli/      git, ssh, yazi and terminal packages
-  dev/      rust, claude code, opencode
+  desktop/     niri, gtk, fonts and cursor
+  essentials/  the basics: media viewers, file managers, archives, automounting usb drives
+  apps/        GUI apps (zen, zed, ghostty, vesktop, ...)
+  shell/       fish and starship
+  cli/         git, ssh, yazi and terminal packages
+  dev/         rust, claude code, opencode
 assets/     non-nix files (vesktop system24 theme)
 ```
 
@@ -68,13 +69,8 @@ notifications and polkit agent. After pushing changes to it: `nix flake update p
 
 ## Theme
 
-Colors come from the wallpaper through [matugen](https://github.com/InioX/matugen), and none of them live here.
-Pulsar runs matugen with its own templates (`shell/matugen/` in its repo), which write a colors file
-next to each app's config (Ghostty, niri, GTK, Zed, Vesktop, fish). This flake only has one `include` line per app,
-so changing the wallpaper recolors everything without a rebuild. fish and starship use the terminal's colors by name,
-so they follow Ghostty.
-
-To theme a new app: add a template to Pulsar's `shell/matugen/config.toml` and include its output from the app's config.
+Apps use their own default colors: this flake doesn't include the wallpaper colors Pulsar generates with
+[matugen](https://github.com/InioX/matugen). fish and starship use the terminal's colors by name, so they follow Ghostty.
 
 ## Remote access
 

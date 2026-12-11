@@ -2,7 +2,9 @@
 {
   imports = [ inputs.nixcord.homeModules.nixcord ];
 
-  home.packages = [ pkgs.discord ];
+  #home.packages = [ pkgs.discord ];
+
+  xdg.mimeApps.defaultApplications."x-scheme-handler/discord" = [ "vesktop.desktop" ]; # links discord:// abrem no vesktop
 
   programs.nixcord = {
     enable = true;
@@ -22,7 +24,6 @@
       themes."system24.theme" = ../../assets/system24.theme.css; # tema TUI (github.com/refact0r/system24)
       enabledThemes = [
         "system24.theme.css"
-        "matugen.theme.css" # cores do wallpaper (matugen da pulsar), depois do system24 para valerem
       ];
       autoUpdate = false; # quem atualiza é o Nix
       autoUpdateNotification = false;

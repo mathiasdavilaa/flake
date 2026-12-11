@@ -1,3 +1,5 @@
+# Configs do niri do hakuspace (github.com/hakuimaku/hakuspace), exceto monitores,
+# mouse e layout do teclado, que são os meus. As cores vêm do matugen da pulsar (colors.kdl).
 {
   input = {
     keyboard = {
@@ -5,42 +7,104 @@
         layout = "us,br";
         options = "caps:escape"; # Caps Lock vira Esc
       };
-      repeat-delay = 400; # ms até começar a repetir a tecla
-      repeat-rate = 30; # repetições por segundo
+      numlock = { }; # liga o NumLock ao iniciar
     };
     mouse.accel-profile = "flat"; # sem aceleração
     touchpad = {
       tap = { }; # toque para clicar
       natural-scroll = { }; # rolagem invertida (estilo celular)
-      dwt = { }; # desliga o touchpad enquanto digita
     };
-  };
-
-  gestures.hot-corners.off = { }; # canto da tela não abre a visão geral
-
-  cursor = {
-    xcursor-theme = "Bibata-Modern-Ice";
-    xcursor-size = 18;
   };
 
   prefer-no-csd = { }; # pede para os apps não desenharem a própria barra de título
+  screenshot-path = "~/Pictures/Screenshots/screenshot_%Y-%m-%d_%H-%M-%S.png";
+
+  overview = {
+    zoom = 0.6; # tamanho dos workspaces na visão geral
+    workspace-shadow = {
+      softness = 60;
+      spread = 12;
+      offset._props = {
+        x = 0;
+        y = 10;
+      };
+      color = "#000000ee";
+    };
+  };
 
   layout = {
-    gaps = 4; # espaço entre janelas (px)
-    center-focused-column = "never"; # não centraliza a coluna focada
-    default-column-width.proportion = 0.5; # janela nova ocupa metade da tela
+    gaps = 5; # espaço entre as janelas e até a borda da tela (px)
+    background-color = "transparent"; # workspaces mostram o wallpaper do backdrop
+    center-focused-column = "on-overflow"; # centraliza a coluna focada só se ela não couber
+    always-center-single-column = { }; # janela sozinha fica no centro
     preset-column-widths._children = [
-      # larguras do Mod+R
+      # larguras do switch-preset-column-width
       { proportion = 0.5; }
+      { proportion = 0.65; }
       { proportion = 0.8; }
       { proportion = 1.0; }
     ];
+    default-column-width.proportion = 0.5; # janela nova ocupa metade da tela
+
     focus-ring = {
-      # contorno da janela focada
-      width = 2;
+      width = 1; # contorno na janela focada (cor padrão do niri)
     };
-    border.off = { }; # sem borda extra nas janelas
+    border.off = { };
+
+    shadow = {
+      on = { }; # sombra nas janelas
+      draw-behind-window = true;
+      softness = 20;
+      spread = 5;
+      offset._props = {
+        x = 0;
+        y = 0;
+      };
+      color = "rgba(0, 0, 0, 0.7)";
+    };
+
+    tab-indicator = {
+      # indicador das abas em colunas no modo abas
+      on = { };
+      hide-when-single-tab = { };
+      place-within-column = { };
+      gap = 10;
+      width = 4;
+      length._props.total-proportion = 1.0;
+      position = "right";
+      gaps-between-tabs = 4;
+      corner-radius = 16;
+    };
   };
 
-  screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
+  gestures = {
+    dnd-edge-view-scroll = {
+      # arrastar algo até a borda rola as colunas
+      trigger-width = 30;
+      delay-ms = 100;
+      max-speed = 1500;
+    };
+    dnd-edge-workspace-switch = {
+      # arrastar algo até o topo/base troca de workspace
+      trigger-height = 50;
+      delay-ms = 100;
+      max-speed = 1500;
+    };
+    hot-corners.off = { }; # nenhum canto da tela abre a visão geral
+  };
+
+  environment = {
+    ELECTRON_OZONE_PLATFORM_HINT = "auto"; # apps electron (vesktop, zapzap...) em wayland
+    QT_QPA_PLATFORM = "wayland";
+    QT_QPA_PLATFORMTHEME = "gtk3";
+    QT_QPA_PLATFORMTHEME_QT6 = "gtk3";
+    QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
+    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+    GDK_BACKEND = "wayland,x11";
+    MOZ_ENABLE_WAYLAND = "1";
+    MOZ_DBUS_REMOTE = "1";
+    _JAVA_AWT_WM_NONREPARENTING = "1"; # minecraft e apps java
+    SDL_VIDEODRIVER = "wayland,x11";
+    CLUTTER_BACKEND = "wayland";
+  };
 }

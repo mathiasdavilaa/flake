@@ -26,8 +26,6 @@ in
     enableFishIntegration = true; # o prompt continua sendo o starship
 
     settings = {
-      config-file = "?colors"; # cores do wallpaper (matugen da pulsar); "?" = opcional, recarrega sozinho
-
       custom-shader = "shaders/lantern-cursor-linux.glsl";
       custom-shader-animation = true;
 

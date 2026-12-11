@@ -1,16 +1,16 @@
-# App oficial do Claude (beta de Linux), empacotado do .deb do repositório apt da Anthropic.
-# Atualizar: versão nova em https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages
+# Claude Code (cli, do nixpkgs) e o app de desktop (beta de Linux, empacotado do .deb do repositório apt da Anthropic).
+# Atualizar o app: versão nova em https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages
 # (campos Version e SHA256), trocar `version` e `hash` abaixo.
 { pkgs, ... }:
 let
-  version = "18.35363.2";
+  version = "18.57950.2";
 
   app = pkgs.stdenvNoCC.mkDerivation {
     pname = "claude-desktop-unwrapped";
     inherit version;
     src = pkgs.fetchurl {
       url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${version}_amd64.deb";
-      sha256 = "524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40";
+      sha256 = "de426079f44620487d159b368d3129ebd6bd88d9756ef9dceb4104896dbbb8f4";
     };
     nativeBuildInputs = [ pkgs.dpkg ];
     unpackPhase = "dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner"; # sem o setuid do chrome-sandbox
@@ -76,7 +76,12 @@ let
   };
 in
 {
+  programs.claude-code.enable = true;
+
   home.packages = [ claude-desktop ];
 
-  xdg.mimeApps.defaultApplications."x-scheme-handler/claude" = [ "com.anthropic.Claude.desktop" ]; # login volta do navegador para o app
+  xdg.mimeApps.defaultApplications = {
+    "x-scheme-handler/claude" = [ "com.anthropic.Claude.desktop" ]; # login volta do navegador para o app
+    "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ]; # o mesmo para o claude code
+  };
 }
